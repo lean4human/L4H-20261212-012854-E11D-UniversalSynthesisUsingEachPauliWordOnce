@@ -24,6 +24,30 @@
           "value": "这项猜想询问能否用预先固定次序的 Pauli 旋转实现任意特殊酉矩阵。每个非恒等 Pauli 字只对应一个独立角度，总参数数目等于群的维数。"
         }
       },
+      "review": {
+        "boundary_cases": "The claim covers one qubit, with three nonidentity words. The zero-qubit case is excluded by the positive qubit convention. The angles can be zero or coincide, and the claim also covers the identity and matrices with repeated eigenvalues.",
+        "correspondence": {
+          "conclusion": "There exists one ordering for each qubit count such that, for every target matrix satisfying the two group conditions, some vector of angles gives exactly that matrix in the prescribed product order.",
+          "correspondence": "Each nonidentity Pauli matrix word squares to the identity. The cosine and sine expression in Lean is the exponential of the word multiplied by the negative imaginary unit and the angle. The finite list product follows the enumerated order.",
+          "definitions": "Binary strings index the complex matrix, and each Pauli word assigns one of the four standard letters to every qubit. The all-identity assignment is excluded because its imaginary multiple has nonzero trace. Entrywise products across the qubits implement the tensor factors.",
+          "hypotheses": "The qubit count is a positive natural number. The target matrix is unitary with determinant one. An ordering must be a bijection onto the nonidentity words, and every position receives one freely chosen real angle.",
+          "reviewer": "site-review-K6B5Qtk2bjnWZEmh0U-kZ-dpc9kq1md8EglStSHLdws",
+          "scope": "The assertion is the general Lie algebra product ansatz claim of Appendix C. Figure eleven supplies finite numerical evidence. The dimension bound for critical values, the implication from generic full rank, and the particular brick wall circuits have separate hypotheses and conclusions.",
+          "source_statement": "The first subsection of Appendix C on page thirteen claims universality for the ordered product in equation C two using each Pauli word once. The paper describes the choice of order as a property of the ansatz and tests individual orders in Figure eleven."
+        },
+        "dependencies": "The target imports Mathlib for finite types, matrices, complex numbers, determinant and trigonometric functions. The correspondence uses the usual Pauli matrices, their tensor products and the exponential of an involution. The frozen declaration is a proposition admitting a future proof or refutation.",
+        "domains": "The finite qubit index labels both binary basis digits and Pauli tensor factors. Matrices have complex entries, and all the angle coordinates range over the real numbers. The finite index of the ordering has one position for each nonidentity word.",
+        "evidence": {
+          "audit_sha256": "643aefb10790fefe641c567792db535caac0943196221b4e567c205e62143cf3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8745e71438c3a5ff233b3bd599e954c70d7204ec164117e3c9f8cd9a41de14ce"
+        },
+        "nonvacuity": "For each positive qubit count the word set has the stated number of elements, so an ordering exists as finite data. The identity matrix is an admissible target and is realized by zero angles in any order. These observations leave the universality obligation for all target matrices.",
+        "preparer": "site-publication-9386e55c9199bc2e058a236785b1ec9193ada5c1",
+        "reviewer": "site-review-K6B5Qtk2bjnWZEmh0U-kZ-dpc9kq1md8EglStSHLdws",
+        "source_sha256": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806",
+        "target_digest": "22d1ad19c24dab727a7182658ef435d2c3f6d75c5fa24689863ce8de04fdddc6"
+      },
       "source": {
         "authors": [
           "David Wierichs",
@@ -36,7 +60,7 @@
         "revision": "9386e55c9199bc2e058a236785b1ec9193ada5c1",
         "sha256": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22d1ad19c24dab727a7182658ef435d2c3f6d75c5fa24689863ce8de04fdddc6"
     }
   }

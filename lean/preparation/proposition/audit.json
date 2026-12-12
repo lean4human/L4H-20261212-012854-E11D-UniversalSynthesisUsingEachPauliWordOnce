@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One qubit is included in the claim. The zero-qubit value lies outside its hypotheses.",
+      "clause": "positive-qubit-count",
+      "conclusion": "Each admissible qubit count has its own matrix type and its own universality obligation.",
+      "definitions": "A basis index is a function assigning a binary digit to each qubit, and the matrix entries are complex.",
+      "dependencies": "Lean natural numbers, finite types and the Mathlib matrix type supply the domain.",
+      "hypotheses": "The positivity guard selects the positive natural numbers covered by the positive-qubit interpretation of the paper.",
+      "nonvacuity": "Every positive count gives a nonempty finite basis, with the all-zero bit string as one basis label.",
+      "quantifiers": "The qubit count is universally quantified outside every choice of ordering or angles.",
+      "scope_and_credit": "Wierichs, Kottmann and Killoran formulate equation C two for a general qubit count. The sizes in Figure eleven describe sample experiments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality tests distinguish diagonal from off-diagonal entries and the zero index from the one index, including both signs in the third branch.",
+      "clause": "standard-pauli-letters",
+      "conclusion": "Each branch agrees entry by entry with its named Pauli matrix in the frozen definitions.",
+      "definitions": "The four branches give the identity, the exchange matrix, the matrix with negative imaginary upper entry and positive imaginary lower entry, and the diagonal matrix with entries one and negative one.",
+      "dependencies": "The entry definitions use finite index equality and the imaginary unit of the complex numbers.",
+      "hypotheses": "Each single-qubit row and column is one of the two binary indices. The four letter codes exhaust the finite letter type.",
+      "nonvacuity": "All four letters occur in the single-qubit alphabet, with the identity available as a factor of larger nonidentity words.",
+      "quantifiers": "The same four single-qubit letters are available independently at every tensor position and for every positive qubit count.",
+      "scope_and_credit": "Appendix C uses standard Pauli words. The frozen definitions specify their conventional matrices explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single qubit the subtype gives the three traceless Pauli letters. Tensor words may contain identity factors at any proper subset of positions.",
+      "clause": "tensor-words-and-count",
+      "conclusion": "The retained words give the traceless Pauli basis after multiplication by the negative imaginary unit, with one word fewer than all assignments of four letters.",
+      "definitions": "The product of corresponding single-qubit matrix entries is the entry of their tensor product in the binary-string basis.",
+      "dependencies": "The entry product is a finite product of complex numbers over the qubit index. This is the tensor-product convention in the frozen basis.",
+      "hypotheses": "The subtype removes the all-zero letter code, which represents the all-identity tensor. Identity factors at individual positions are permitted.",
+      "nonvacuity": "Distinct words are distinct matrices by orthogonality for the trace inner product. The count supplies exactly the number of slots in the stated ordering.",
+      "quantifiers": "A word chooses one letter for each qubit, and the choice ranges over every assignment except the constant identity assignment.",
+      "scope_and_credit": "The paper refers to the Pauli word generators of the special unitary Lie algebra, which fixes the exclusion of the identity word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is allowed, and matrices with repeated eigenvalues or other special spectra satisfy the same tests as every other matrix.",
+      "clause": "special-unitary-targets",
+      "conclusion": "The two guards together specify membership in the special unitary group of the stated size.",
+      "definitions": "Conjugate transpose sends an entry to the complex conjugate of its transposed entry. The scalar determinant is the complex matrix determinant.",
+      "dependencies": "Mathlib provides the complex adjoint, square-matrix multiplication, matrix identity and determinant on the finite basis.",
+      "hypotheses": "The two guards require that the adjoint times the original matrix be the identity and that the determinant be one.",
+      "nonvacuity": "The identity has identity adjoint product and determinant one, so the set of targets for the universal quantifier contains an explicit matrix.",
+      "quantifiers": "The matrix quantifier follows the choice of ordering and ranges over all complex square matrices indexed by binary strings.",
+      "scope_and_credit": "The target group is the special unitary group named in equations C one and C two in Appendix C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero angle a factor is the identity. Angles can coincide, and the two-pi period permits arbitrary real representatives.",
+      "clause": "exponential-rotation",
+      "conclusion": "The Lean rotation equals the matrix exponential of the negative imaginary unit times the angle times the Pauli word.",
+      "definitions": "Squaring a Pauli word gives the identity. The even and odd terms of its exponential series yield the cosine term and the negative imaginary sine term.",
+      "dependencies": "The formula uses real sine and cosine, their complex casts and scalar multiplication of complex matrices.",
+      "hypotheses": "Angles are freely chosen real numbers. Exact equality of factors uses the full angle in equation C two.",
+      "nonvacuity": "The formula gives a well-defined matrix for each angle. The word is traceless and Hermitian, so its exponential factor is special unitary.",
+      "quantifiers": "The rotation formula applies to any retained word and any real angle, with a separate real angle coordinate for each position.",
+      "scope_and_credit": "The sign and angle scale follow the exponential in equation C two, which explicitly places the negative imaginary unit in each exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero angles are permitted, so a listed factor may act as the identity while its word still appears in the ordering.",
+      "clause": "fixed-order-and-angle-dependence",
+      "conclusion": "The same ordered list must work for every target at that qubit count, with angle assignments selected for the individual targets.",
+      "definitions": "A finite equivalence lists every nonidentity Pauli word exactly once. A function from the same positions to the real numbers attaches one angle to each word.",
+      "dependencies": "Finite equivalences and functions over the position type encode ordering and independent parameters without additional imported declarations.",
+      "hypotheses": "The ordering is fixed for a given qubit count, and the only assumptions on a target matrix are its two special unitary conditions.",
+      "nonvacuity": "The count of the word set gives possible candidate orderings. Universality is an additional property required of the single chosen ordering.",
+      "quantifiers": "The order exists after the universal qubit count and before the universal target matrix. The angle vector exists inside the target matrix quantifier.",
+      "scope_and_credit": "Figure eleven tests individual fixed orders, supporting the reading of the Appendix C universality claim as an assertion about a fixed ansatz.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The result includes all special unitary targets, including the identity and targets outside the finite samples of Figure eleven.",
+      "clause": "exact-ordered-product",
+      "conclusion": "The target matrix equals the product exactly as a complex matrix. This expresses surjectivity onto the entire group.",
+      "definitions": "The list of factors is formed by increasing finite position, and matrix multiplication gives its ordered product.",
+      "dependencies": "The formal product uses Mathlib matrix multiplication with the standard ordered list product and the finite enumeration provided by the target.",
+      "hypotheses": "The target is special unitary and the factors are exactly the rotations in the chosen word order, one factor per position.",
+      "nonvacuity": "Zero angles realize one target, leaving the decisive requirement of realizing every target for a suitable fixed order.",
+      "quantifiers": "For each positive count one order must work for all admissible matrices, each with an existentially quantified real vector of the declared length.",
+      "scope_and_credit": "This is the assertion around equation C two in Appendix C. The numerical compilation experiments measure convergence for particular selected orders and targets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8745e71438c3a5ff233b3bd599e954c70d7204ec164117e3c9f8cd9a41de14ce",
+  "repository": "lean4human/L4H-20261212-012854-E11D-UniversalSynthesisUsingEachPauliWordOnce",
+  "reviewer_operation": "site-review-K6B5Qtk2bjnWZEmh0U-kZ-dpc9kq1md8EglStSHLdws",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the complete exact synthesis question from Appendix C, first subsection, equation C two, page thirteen. The clause anchors account for the positive qubit count, the four standard matrices, the nonidentity tensor basis and its size, the special unitary equations, the exponential factors, the dependency of the fixed order and the real angles, and the exact ordered matrix product. The first-version paper describes general universality as a claim and reports selected numerical experiments in Figure eleven. Equation C one concerns an exponential of a sum, and the critical-value bound in Section Five is a separate conjecture. The original attribution belongs to David Wierichs, Korbinian Kottmann and Nathan Killoran.",
+  "source_digest": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806",
+  "target_id": "proposition"
+}
