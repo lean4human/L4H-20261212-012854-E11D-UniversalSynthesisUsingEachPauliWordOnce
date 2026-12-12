@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, is there an ordering",
+      "id": "positive-qubit-count",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    let BasisState := Fin n → Fin 2\n    let Mat := Matrix BasisState BasisState ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the standard Pauli matrices\n$$I_2=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix},\\qquad X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},$$\n$$Y=\\begin{pmatrix}0&-\\mathrm{i}\\\\\\mathrm{i}&0\\end{pmatrix},\\qquad Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.$$",
+      "id": "standard-pauli-letters",
+      "lean_fragment": "    let singlePauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=\n      fun p i j =>\n        if p = 0 then\n          if i = j then 1 else 0\n        else if p = 1 then\n          if i = j then 0 else 1\n        else if p = 2 then\n          if i = j then 0 else if i = 0 then -Complex.I else Complex.I\n        else\n          if i = j then (if i = 0 then 1 else -1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P_n$ consist of the tensor products $A_1\\otimes\\cdots\\otimes A_n$ with $A_j\\in\\{I_2,X,Y,Z\\}$, excluding $I_2^{\\otimes n}$. Thus $d=4^n-1$.",
+      "id": "tensor-words-and-count",
+      "lean_fragment": "    let PauliWord := {p : Fin n → Fin 4 // p ≠ (fun _ => (0 : Fin 4))}\n    let singlePauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=\n      fun p i j =>\n        if p = 0 then\n          if i = j then 1 else 0\n        else if p = 1 then\n          if i = j then 0 else 1\n        else if p = 2 then\n          if i = j then 0 else if i = 0 then -Complex.I else Complex.I\n        else\n          if i = j then (if i = 0 then 1 else -1) else 0\n    let wordMatrix : PauliWord → Mat :=\n      fun p i j =>\n        Finset.univ.prod (fun k : Fin n => singlePauli (p.val k) (i k) (j k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathrm{SU}(2^n)$ consists of complex matrices $U$ of size $2^n$ with $U^\\dagger U=I_{2^n}$ and $\\det U=1$, where $U^\\dagger$ denotes conjugate transpose.",
+      "id": "special-unitary-targets",
+      "lean_fragment": "      ∀ U : Mat, Matrix.conjTranspose U * U = 1 → Matrix.det U = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$U=e^{-\\mathrm{i}\\theta_1P_1}\\,e^{-\\mathrm{i}\\theta_2P_2}\\cdots e^{-\\mathrm{i}\\theta_dP_d}$$\nfor some independent real angles $(\\theta_1,\\ldots,\\theta_d)\\in\\mathbb R^d$?",
+      "id": "exponential-rotation",
+      "lean_fragment": "    let rotation : PauliWord → ℝ → Mat :=\n      fun p angle =>\n        (↑(Real.cos angle) : ℂ) • (1 : Mat) -\n          (↑(Real.sin angle) : ℂ) • (Complex.I • wordMatrix p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordering is fixed for the given $n$, and the angles may depend on $U$.",
+      "id": "fixed-order-and-angle-dependence",
+      "lean_fragment": "    ∃ order : Fin (4 ^ n - 1) ≃ PauliWord,\n      ∀ U : Mat, Matrix.conjTranspose U * U = 1 → Matrix.det U = 1 →\n        ∃ angles : Fin (4 ^ n - 1) → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, is there an ordering $(P_1,\\ldots,P_d)$ of $\\mathcal P_n$ such that every $U\\in\\mathrm{SU}(2^n)$ can be written as\n$$U=e^{-\\mathrm{i}\\theta_1P_1}\\,e^{-\\mathrm{i}\\theta_2P_2}\\cdots e^{-\\mathrm{i}\\theta_dP_d}$$\nfor some independent real angles $(\\theta_1,\\ldots,\\theta_d)\\in\\mathbb R^d$? The ordering is fixed for the given $n$, and the angles may depend on $U$.",
+      "id": "exact-ordered-product",
+      "lean_fragment": "    ∃ order : Fin (4 ^ n - 1) ≃ PauliWord,\n      ∀ U : Mat, Matrix.conjTranspose U * U = 1 → Matrix.det U = 1 →\n        ∃ angles : Fin (4 ^ n - 1) → ℝ,\n          U = (List.ofFn (fun j : Fin (4 ^ n - 1) => rotation (order j) (angles j))).prod",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9386e55c9199bc2e058a236785b1ec9193ada5c1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the order of the Pauli words a single choice for each qubit count. It states exact synthesis for every special unitary matrix by varying the real angles in that order.",
+      "credit": "David Wierichs, Korbinian Kottmann and Nathan Killoran stated the conjecture in the first subsection of Appendix C of their 2025 preprint. Figure eleven reports their numerical compilation experiments for selected orderings on three and four qubits.",
+      "motivation": "The group of special unitary transformations on a fixed number of qubits has as many dimensions as there are nonidentity Pauli words. The question asks whether one rotation for each such word, with one real angle per rotation, suffices to synthesize every group element.",
+      "statement": "For every positive integer $n$, is there an ordering $(P_1,\\ldots,P_d)$ of $\\mathcal P_n$ such that every $U\\in\\mathrm{SU}(2^n)$ can be written as\n$$U=e^{-\\mathrm{i}\\theta_1P_1}\\,e^{-\\mathrm{i}\\theta_2P_2}\\cdots e^{-\\mathrm{i}\\theta_dP_d}$$\nfor some independent real angles $(\\theta_1,\\ldots,\\theta_d)\\in\\mathbb R^d$? The ordering is fixed for the given $n$, and the angles may depend on $U$.",
+      "title": "Universal unitary synthesis using each nonidentity Pauli word once"
+    },
+    "zh": {
+      "contribution": "冻结命题把每种量子比特数的排列作为一次选择。固定排列后，可以针对每个特殊酉矩阵选取实角，要求乘积与该矩阵精确相等。",
+      "credit": "David Wierichs、Korbinian Kottmann 和 Nathan Killoran 在二〇二五年预印本的附录 C 第一小节提出该猜想。图十一报告了他们在三比特和四比特下对所选排列进行的数值编译实验。",
+      "motivation": "给定量子比特数，特殊酉群的维数等于非恒等 Pauli 字的个数。问题是每个字各用一次旋转，并分别取一个实角，是否足以综合群中的每个元素。",
+      "statement": "对每个正整数 $n$，是否存在 $\\mathcal P_n$ 的一个排列 $(P_1,\\ldots,P_d)$，使每个 $U\\in\\mathrm{SU}(2^n)$ 都能写成\n$$U=e^{-\\mathrm{i}\\theta_1P_1}\\,e^{-\\mathrm{i}\\theta_2P_2}\\cdots e^{-\\mathrm{i}\\theta_dP_d}$$\n其中 $(\\theta_1,\\ldots,\\theta_d)\\in\\mathbb R^d$ 为可独立取值的实角？对给定的 $n$，排列预先固定，角度可以随 $U$ 选取。",
+      "title": "每个非恒等 Pauli 字恰用一次的通用酉矩阵综合"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012854-E11D-UniversalSynthesisUsingEachPauliWordOnce",
+  "review_scope": {
+    "boundary_cases": "The claim covers one qubit, with three nonidentity words. The zero-qubit case is excluded by the positive qubit convention. The angles can be zero or coincide, and the claim also covers the identity and matrices with repeated eigenvalues.",
+    "correspondence": {
+      "conclusion": "There exists one ordering for each qubit count such that, for every target matrix satisfying the two group conditions, some vector of angles gives exactly that matrix in the prescribed product order.",
+      "correspondence": "Each nonidentity Pauli matrix word squares to the identity. The cosine and sine expression in Lean is the exponential of the word multiplied by the negative imaginary unit and the angle. The finite list product follows the enumerated order.",
+      "definitions": "Binary strings index the complex matrix, and each Pauli word assigns one of the four standard letters to every qubit. The all-identity assignment is excluded because its imaginary multiple has nonzero trace. Entrywise products across the qubits implement the tensor factors.",
+      "hypotheses": "The qubit count is a positive natural number. The target matrix is unitary with determinant one. An ordering must be a bijection onto the nonidentity words, and every position receives one freely chosen real angle.",
+      "reviewer": "site-review-K6B5Qtk2bjnWZEmh0U-kZ-dpc9kq1md8EglStSHLdws",
+      "scope": "The assertion is the general Lie algebra product ansatz claim of Appendix C. Figure eleven supplies finite numerical evidence. The dimension bound for critical values, the implication from generic full rank, and the particular brick wall circuits have separate hypotheses and conclusions.",
+      "source_statement": "The first subsection of Appendix C on page thirteen claims universality for the ordered product in equation C two using each Pauli word once. The paper describes the choice of order as a property of the ansatz and tests individual orders in Figure eleven."
+    },
+    "dependencies": "The target imports Mathlib for finite types, matrices, complex numbers, determinant and trigonometric functions. The correspondence uses the usual Pauli matrices, their tensor products and the exponential of an involution. The frozen declaration is a proposition admitting a future proof or refutation.",
+    "domains": "The finite qubit index labels both binary basis digits and Pauli tensor factors. Matrices have complex entries, and all the angle coordinates range over the real numbers. The finite index of the ordering has one position for each nonidentity word.",
+    "nonvacuity": "For each positive qubit count the word set has the stated number of elements, so an ordering exists as finite data. The identity matrix is an admissible target and is realized by zero angles in any order. These observations leave the universality obligation for all target matrices.",
+    "preparer": "site-publication-9386e55c9199bc2e058a236785b1ec9193ada5c1",
+    "reviewer": "site-review-K6B5Qtk2bjnWZEmh0U-kZ-dpc9kq1md8EglStSHLdws",
+    "source_sha256": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806",
+    "target_digest": "22d1ad19c24dab727a7182658ef435d2c3f6d75c5fa24689863ce8de04fdddc6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Wierichs",
+      "Korbinian Kottmann",
+      "Nathan Killoran"
+    ],
+    "locator": "Appendix C, subsection one, Lie algebra product ansatz, page thirteen, equation C two and figure eleven.",
+    "path": "README.md",
+    "prior_credit": "Wierichs, Kottmann and Killoran proposed the ordered product using each nonidentity Pauli word once and reported numerical compilation experiments for three and four qubits.",
+    "revision": "9386e55c9199bc2e058a236785b1ec9193ada5c1",
+    "sha256": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806"
+  },
+  "source_digest": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806",
+  "sources": {
+    "README.md": {
+      "sha256": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let BasisState := Fin n → Fin 2\n    let Mat := Matrix BasisState BasisState ℂ\n    let PauliWord := {p : Fin n → Fin 4 // p ≠ (fun _ => (0 : Fin 4))}\n    let singlePauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=\n      fun p i j =>\n        if p = 0 then\n          if i = j then 1 else 0\n        else if p = 1 then\n          if i = j then 0 else 1\n        else if p = 2 then\n          if i = j then 0 else if i = 0 then -Complex.I else Complex.I\n        else\n          if i = j then (if i = 0 then 1 else -1) else 0\n    let wordMatrix : PauliWord → Mat :=\n      fun p i j =>\n        Finset.univ.prod (fun k : Fin n => singlePauli (p.val k) (i k) (j k))\n    let rotation : PauliWord → ℝ → Mat :=\n      fun p angle =>\n        (↑(Real.cos angle) : ℂ) • (1 : Mat) -\n          (↑(Real.sin angle) : ℂ) • (Complex.I • wordMatrix p)\n    ∃ order : Fin (4 ^ n - 1) ≃ PauliWord,\n      ∀ U : Mat, Matrix.conjTranspose U * U = 1 → Matrix.det U = 1 →\n        ∃ angles : Fin (4 ^ n - 1) → ℝ,\n          U = (List.ofFn (fun j : Fin (4 ^ n - 1) => rotation (order j) (angles j))).prod\n",
+    "state": "preparing",
+    "target_digest": "22d1ad19c24dab727a7182658ef435d2c3f6d75c5fa24689863ce8de04fdddc6"
+  },
+  "target_id": "proposition"
+}
