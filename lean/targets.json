@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012854-E11D-UniversalSynthesisUsingEachPauliWordOnce",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, is there an ordering $(P_1,\\ldots,P_d)$ of $\\mathcal P_n$ such that every $U\\in\\mathrm{SU}(2^n)$ can be written as\n$$U=e^{-\\mathrm{i}\\theta_1P_1}\\,e^{-\\mathrm{i}\\theta_2P_2}\\cdots e^{-\\mathrm{i}\\theta_dP_d}$$\nfor some independent real angles $(\\theta_1,\\ldots,\\theta_d)\\in\\mathbb R^d$? The ordering is fixed for the given $n$, and the angles may depend on $U$.",
+          "title": "Universal unitary synthesis using each nonidentity Pauli word once",
+          "value": "The conjecture asks whether a fixed sequence of Pauli rotations with one independent angle for each nonidentity word can realize every special unitary matrix with as many parameters as the group dimension."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，是否存在 $\\mathcal P_n$ 的一个排列 $(P_1,\\ldots,P_d)$，使每个 $U\\in\\mathrm{SU}(2^n)$ 都能写成\n$$U=e^{-\\mathrm{i}\\theta_1P_1}\\,e^{-\\mathrm{i}\\theta_2P_2}\\cdots e^{-\\mathrm{i}\\theta_dP_d}$$\n其中 $(\\theta_1,\\ldots,\\theta_d)\\in\\mathbb R^d$ 为可独立取值的实角？对给定的 $n$，排列预先固定，角度可以随 $U$ 选取。",
+          "title": "每个非恒等 Pauli 字恰用一次的通用酉矩阵综合",
+          "value": "这项猜想询问能否用预先固定次序的 Pauli 旋转实现任意特殊酉矩阵。每个非恒等 Pauli 字只对应一个独立角度，总参数数目等于群的维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Wierichs",
+          "Korbinian Kottmann",
+          "Nathan Killoran"
+        ],
+        "locator": "Appendix C, subsection one, Lie algebra product ansatz, page thirteen, equation C two and figure eleven.",
+        "path": "README.md",
+        "prior_credit": "Wierichs, Kottmann and Killoran proposed the ordered product using each nonidentity Pauli word once and reported numerical compilation experiments for three and four qubits.",
+        "revision": "9386e55c9199bc2e058a236785b1ec9193ada5c1",
+        "sha256": "4c82c7a5446a62c7b62145d4e0e1bead3ee7063c058fd82370799bdd09804806"
+      },
+      "state": "preparing",
+      "target_digest": "22d1ad19c24dab727a7182658ef435d2c3f6d75c5fa24689863ce8de04fdddc6"
+    }
+  }
 }
